@@ -1,0 +1,83 @@
+{
+  "info": {
+    "name": "Campus Lost & Found API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Week 04 — core success and failure cases"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" }
+  ],
+  "item": [
+    {
+      "name": "List all items",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/items" }
+    },
+    {
+      "name": "Filter found + open",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/items?type=found&status=open"
+      }
+    },
+    {
+      "name": "Invalid filter (400)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/items?type=invalid"
+      }
+    },
+    {
+      "name": "Get item by ID",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/items/1" }
+    },
+    {
+      "name": "Get missing item (404)",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/items/9999" }
+    },
+    {
+      "name": "Create item (201)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"USB-C Charger\",\n  \"description\": \"White 65W laptop charger\",\n  \"location\": \"Engineering Building\",\n  \"type\": \"found\"\n}"
+        },
+        "url": "{{baseUrl}}/api/items"
+      }
+    },
+    {
+      "name": "Create empty name (400)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"\",\n  \"description\": \"x\",\n  \"location\": \"y\",\n  \"type\": \"lost\"\n}"
+        },
+        "url": "{{baseUrl}}/api/items"
+      }
+    },
+    {
+      "name": "Claim open item",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/api/items/4/claim"
+      }
+    },
+    {
+      "name": "Claim again (409)",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/api/items/4/claim"
+      }
+    },
+    {
+      "name": "Delete without admin (403)",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/items/6"
+      }
+    }
+  ]
+}
