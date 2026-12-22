@@ -1,0 +1,22 @@
+{
+  "name": "campus-lost-found-api",
+  "version": "1.0.0",
+  "description": "Campus Lost & Found REST API — Week 04 BeXpert project",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "keywords": [
+    "express",
+    "rest",
+    "lost-and-found"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2"
+  }
+}
